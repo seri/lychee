@@ -32,6 +32,7 @@ pub(crate) fn wikilink(input: &str, has_pothole: bool) -> Result<CowStr<'_>, Err
     // Strip fragments (#) from wikilinks, according to the obsidian spec
     // fragments always come before potholes
     // https://help.obsidian.md/links#Change+the+link+display+text
+    // TODO-AT
     if stripped_input.contains(MARKDOWN_FRAGMENT_MARKER) {
         stripped_input = pulldown_cmark::CowStr::Borrowed(
             // In theory a second '#' could be inserted into the pothole, so searching for the

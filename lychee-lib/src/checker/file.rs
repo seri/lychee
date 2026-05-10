@@ -252,6 +252,7 @@ impl FileChecker {
             None => &[".".to_owned()],
         };
 
+        // TODO-AT
         let invalid_index_error = || {
             // Drop empty index file names. These will never be accepted as valid
             // index files, and doing this makes cleaner error reporting.

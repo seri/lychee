@@ -44,6 +44,7 @@ impl WikilinkIndex {
             .filter_map(Result::ok)
         {
             if let Some(filename) = entry.path().file_name() {
+                // TODO-AT
                 self.filenames
                     .lock()
                     .unwrap()
