@@ -160,6 +160,7 @@ impl<S: SpanProvider> LinkExtractor<S> {
 
         if self.current_attributes.get("rel").is_some_and(|rel| {
             rel.split(',').any(|r| {
+                // AT - optimized
                 r.trim() == "nofollow" || r.trim() == "preconnect" || r.trim() == "dns-prefetch"
             })
         }) {
@@ -250,6 +251,7 @@ impl<S: SpanProvider> Callback<(), usize> for &mut LinkExtractor<S> {
     ) -> Option<()> {
         match event {
             CallbackEvent::OpenStartTag { name } => {
+                // AT keep as bytes
                 self.current_element = String::from_utf8_lossy(name).into_owned();
 
                 // Check if we're entering a style tag
@@ -267,6 +269,7 @@ impl<S: SpanProvider> Callback<(), usize> for &mut LinkExtractor<S> {
                 }
             }
             CallbackEvent::AttributeName { name } => {
+                // AT optimize by using &[u8] in the struct
                 self.current_attribute_name = String::from_utf8_lossy(name).into_owned();
             }
             CallbackEvent::AttributeValue { value } => {
